@@ -1,350 +1,93 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚖️ محكمة العدل المالية العليا - استدعاء رسمي</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-paper: #f4f1ea;
-            --card-bg: #faf8f5;
-            --primary-burgundy: #7a2033;
-            --primary-hover: #5e1726;
-            --text-dark: #2c2825;
-            --text-muted: #6e685f;
-            --border-color: #dcd6c8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: var(--bg-paper);
-            background-image: radial-gradient(#d5cfc2 1px, transparent 1px);
-            background-size: 20px 20px;
-            color: var(--text-dark);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-
-        .container {
-            background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 16px;
-            max-width: 440px;
-            width: 100%;
-            padding: 25px 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-        }
-
-        .court-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 12px;
-            margin-bottom: 20px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .court-title {
-            font-weight: 900;
-            color: var(--primary-burgundy);
-            font-size: 1rem;
-        }
-
-        .court-sub {
-            font-size: 0.65rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .scale-icon {
-            width: 36px;
-            height: 36px;
-            border: 1.5px solid var(--primary-burgundy);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-        }
-
-        .stamp-secret {
-            display: inline-block;
-            border: 2px solid var(--primary-burgundy);
-            color: var(--primary-burgundy);
-            padding: 3px 14px;
-            font-weight: 900;
-            font-size: 0.85rem;
-            transform: rotate(-4deg);
-            margin-bottom: 15px;
-            border-radius: 4px;
-            background: rgba(122, 32, 51, 0.05);
-        }
-
-        .stamp-rejected {
-            display: none;
-            border: 2.5px solid #c0392b;
-            color: #c0392b;
-            padding: 6px 16px;
-            font-weight: 900;
-            font-size: 1.05rem;
-            transform: rotate(-3deg);
-            margin: 15px auto;
-            border-radius: 6px;
-            width: fit-content;
-            animation: stampSlam 0.3s ease-out;
-        }
-
-        @keyframes stampSlam {
-            0% { transform: scale(2) rotate(-10deg); opacity: 0; }
-            100% { transform: scale(1) rotate(-3deg); opacity: 1; }
-        }
-
-        .envelope-box {
-            background: #ede6d6;
-            border: 1.5px solid #d4cbb8;
-            border-radius: 12px;
-            padding: 25px 15px;
-            margin: 15px 0;
-        }
-
-        .envelope-to {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .envelope-name {
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: var(--primary-burgundy);
-            margin-top: 4px;
-        }
-
-        .quote-bubble {
-            background: #fff;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px 14px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin: 15px auto;
-            display: inline-block;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
-        }
-
-        .btn-primary {
-            background: var(--primary-burgundy);
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 14px 20px;
-            width: 100%;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 15px;
-            transition: background 0.2s;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-hover);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-dark);
-            border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px 18px;
-            width: 100%;
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: all 0.2s;
-        }
-
-        .btn-secondary:hover {
-            background: #eee9de;
-        }
-
-        .charge-box {
-            background: #f2ede2;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 15px;
-            margin: 18px 0;
-        }
-
-        .charge-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-        }
-
-        .charge-text {
-            font-size: 1.1rem;
-            font-weight: 900;
-            color: var(--text-dark);
-        }
-
-        .judge-avatar {
-            background: #8c2d19;
-            color: #ffd700;
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            border: 3px solid #d4af37;
-        }
-
-        .judge-emoji {
-            font-size: 3rem;
-        }
-
-        .judge-name {
-            background: #d4af37;
-            color: #2c2825;
-            font-weight: 900;
-            font-size: 0.85rem;
-            padding: 2px 12px;
-            border-radius: 6px;
-            display: inline-block;
-            margin-top: 5px;
-        }
-
-        .question-card {
-            background: #fff;
-            border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 15px;
-            text-align: right;
-        }
-
-        .file-card {
-            background: #e9dec8;
-            border: 1px solid #cbbba0;
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 12px;
-            text-align: right;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .file-tag {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        .file-title {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin: 5px 0;
-        }
-
-        .file-detail {
-            display: none;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed #b5a488;
-            font-size: 0.9rem;
-            color: #3d3730;
-        }
-
-        .stage {
-            display: none;
-            animation: fadeIn 0.4s ease;
-        }
-
-        .stage.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .footer-note {
-            margin-top: 20px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-            padding-top: 10px;
-        }
-
-        #escapeBtn {
-            position: relative;
-            transition: all 0.15s ease;
-        }
-
-        .success-box {
-            display: none;
-            background: #d4edda;
-            border: 2px solid #28a745;
-            color: #155724;
-            padding: 20px;
-            border-radius: 12px;
-            margin-top: 15px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محكمة العدل المالية العليا</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--card:#faf8f5;--burgundy:#7a2033;--dark:#2c2825;--muted:#6e685f;--border:#dcd6c8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);background-image:radial-gradient(#d5cfc2 1px,transparent 1px);background-size:20px 20px;color:var(--dark);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:15px;}
+.container{background:var(--card);border:2px solid var(--border);border-radius:16px;max-width:440px;width:100%;padding:25px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:center;}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:20px;}
+.title{font-weight:900;color:var(--burgundy);font-size:1.05rem;}
+.stamp{display:inline-block;border:2px solid var(--burgundy);color:var(--burgundy);padding:3px 14px;font-weight:900;font-size:0.85rem;transform:rotate(-4deg);margin-bottom:15px;border-radius:4px;}
+.rejected{display:none;border:2.5px solid #c0392b;color:#c0392b;padding:6px 16px;font-weight:900;transform:rotate(-3deg);margin:15px auto;border-radius:6px;width:fit-content;}
+.envelope{background:#ede6d6;border:1.5px solid #d4cbb8;border-radius:12px;padding:25px 15px;margin:15px 0;}
+.name{font-size:1.8rem;font-weight:900;color:var(--burgundy);margin-top:4px;}
+.quote{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:0.85rem;font-weight:700;margin:15px auto;display:inline-block;}
+.btn{background:var(--burgundy);color:#fff;border:none;border-radius:12px;padding:14px 20px;width:100%;font-family:'Cairo',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-top:15px;}
+.btn2{background:transparent;color:var(--dark);border:1.5px solid var(--border);border-radius:12px;padding:12px 18px;width:100%;font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:10px;}
+.box{background:#f2ede2;border:1px solid var(--border);border-radius:12px;padding:15px;margin:18px 0;}
+.judge{background:#8c2d19;color:#ffd700;border-radius:12px;padding:15px;margin-bottom:15px;border:3px solid #d4af37;}
+.jname{background:#d4af37;color:#2c2825;font-weight:900;font-size:0.85rem;padding:2px 12px;border-radius:6px;display:inline-block;margin-top:5px;}
+.qcard{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:15px;text-align:right;}
+.file{background:#e9dec8;border:1px solid #cbbba0;border-radius:10px;padding:14px;margin-bottom:12px;text-align:right;cursor:pointer;}
+.detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #b5a488;font-size:0.9rem;}
+.stage{display:none;}
+.stage.active{display:block;}
+.note{margin-top:20px;font-size:0.75rem;color:var(--muted);border-top:1px solid var(--border);padding-top:10px;}
+#esc{position:relative;transition:all 0.15s ease;}
+.ok{display:none;background:#d4edda;border:2px solid #28a745;color:#155724;padding:20px;border-radius:12px;margin-top:15px;}
+</style>
 </head>
 <body>
-
 <div class="container">
-    <!-- STAGE 1 -->
-    <div id="stage1" class="stage active">
-        <div class="stamp-secret">سري جداً - يُسلّم باليد</div>
-        <div class="envelope-box">
-            <div class="envelope-to">خاص جداً.. استدعاء قضائي</div>
-            <div class="envelope-name">إلى: المتهم علي 👨‍⚖️</div>
-        </div>
-        <div class="quote-bubble">
-            ⚖️ العدالة عمياء.. بس بنتك شايفة وحاسبة كل مليم!
-        </div>
-        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
-            فمّا شكون يستنى في فلوسو، وفمّا ملف مفتوح باسمك. حلّ الظرف وشوف شنوّة محضّرتلك العدالة المالية.
-        </p>
-        <button type="button" class="btn-primary" onclick="goToStage(2)">
-            <span>افتح الاستدعاء</span>
-            <span>←</span>
-        </button>
-        <div class="footer-note">⏱️ دقيقتين محامي فقط، وحكم ما يترّدش</div>
-    </div>
 
-    <!-- STAGE 2 -->
-    <div id="stage2" class="stage">
-        <div class="court-header">
-            <div>
-                <div class="court-title">محكمة العدل المالية العليا</div>
-                <div class="court-sub">SUPREME FINANCIAL COURT</div>
-            </div>
-            <div class="scale-icon">⚖️</div>
-        </div>
+<div id="s1" class="stage active">
+<div class="stamp">سري جداً - يُسلّم باليد</div>
+<div class="envelope"><div style="font-size:0.85rem;color:var(--muted);">خاص جداً.. استدعاء قضائي</div><div class="name">إلى: المتهم علي 👨‍⚖️</div></div>
+<div class="quote">⚖️ العدالة عمياء.. بس بنتك شايفة وحاسبة كل مليم!</div>
+<p style="font-size:0.95rem;color:var(--muted);line-height:1.6;">فمّا شكون يستنى في فلوسو، وفمّا ملف مفتوح باسمك. حلّ الظرف وشوف شنوّة محضّرتلك العدالة المالية.</p>
+<button type="button" class="btn" onclick="go(2)"><span>افتح الاستدعاء</span><span>←</span></button>
+<div class="note">⏱️ دقيقتين محامي فقط، وحكم ما يترّدش</div>
+</div>
 
-        <div style="text-align: right; margin-bottom: 10px;">
-            <span style="font-size: 0.85rem; color: var(--text-muted);">المتهم:</span>
-            <h2 style="font-size: 1.6rem; color: var(--primary-burgundy);">علي</h2>
-        </div> 
+<div id="s2" class="stage">
+<div class="header"><div class="title">محكمة العدل المالية العليا</div><div>⚖️</div></div>
+<div style="text-align:right;margin-bottom:10px;"><span style="font-size:0.85rem;color:var(--muted);">المتهم:</span><h2 style="font-size:1.6rem;color:var(--burgundy);">علي</h2></div>
+<p style="text-align:right;font-size:0.95rem;line-height:1.6;">بناءً على شكوى مقدّمة من <strong>بنتك العزيزة</strong>، تقرّر استدعاؤك فوراً للمثول أمام محكمة العدل المالية العليا.</p>
+<div class="box"><div style="font-size:0.8rem;color:var(--muted);margin-bottom:5px;">التهمة الموجّهة إليك</div><div style="font-size:1.1rem;font-weight:900;">المماطلة في إرجاع الـ 60 دينار ونسيان وعد 26 ديسمبر</div></div>
+<div id="obj" class="rejected">الاعتراض سابق لأوانه!</div>
+<p id="objm" style="display:none;font-size:0.85rem;color:#c0392b;font-weight:700;margin-bottom:10px;">⚖️ لسّا ما شفنا الأدلة وعم تقول بريء؟ مشبوه وضعك يا بابا!</p>
+<button type="button" class="btn" onclick="go(3)"><span>المثول أمام المحكمة</span><span>←</span></button>
+<button type="button" class="btn2" onclick="rej()">أنا بريء والله! (نسيت برك)</button>
+</div>
+
+<div id="s3" class="stage">
+<div class="judge"><div style="font-size:3rem;">👨‍⚖️</div><div class="jname">القاضي حاسبة</div><div style="font-size:0.75rem;margin-top:4px;color:#fff;">بالعدل.. وبشوية ضحك</div></div>
+<div class="qcard"><div style="font-size:0.8rem;color:var(--muted);">القاضي حاسبة يسأل:</div><div style="font-size:1.15rem;font-weight:900;margin-top:5px;">أنت علي المتّهم بالتهرب من دفع 60 دينار لبنتك؟</div></div>
+<button type="button" class="btn" onclick="go(4)"><span>إي أنا.. اسألني توا نجاوبك!</span><span>←</span></button>
+<button type="button" class="btn2" onclick="alert('الشاكية هي بنتك مريم، وعندها كل الأدلة بالوقت والتاريخ! 😉')">مين قدّم الشكوى ضدي؟</button>
+<button type="button" class="btn2" onclick="alert('ممنوع الهروب! الأبواب مسكّرة لين يتخلّص الدين 😂')">بدي اهرب من المحكمة</button>
+</div>
+
+<div id="s4" class="stage">
+<div class="header"><div class="title">الأدلة ما بتكذب</div><div>الفصل 3 من 3</div></div>
+<p style="font-size:0.9rem;color:var(--muted);margin-bottom:15px;">انقر على الملفات باش تقرا الأدلة القاطعة:</p>
+<div class="file" onclick="tog('f1')"><div style="font-size:0.7rem;color:var(--muted);font-weight:700;">FILE 001 • دليل رقم 01 (اضغط للفتح)</div><div style="font-size:1.05rem;font-weight:800;margin:5px 0;">💰 قضية الـ 60 دينار المفقودة</div><div id="f1" class="detail">المتهم استلم مبلغ <strong>60 دينار تونسي</strong> بكل ثقة، ووعد بإرجاعها في الموعد المحدد دون أي تأخير.</div></div>
+<div class="file" onclick="tog('f2')"><div style="font-size:0.7rem;color:var(--muted);font-weight:700;">FILE 002 • دليل رقم 02 (اضغط للفتح)</div><div style="font-size:1.05rem;font-weight:800;margin:5px 0;">📅 وعد 26 ديسمبر 2026</div><div id="f2" class="detail">قال المتهم: "يوم 26 ديسمبر نرجّعهملك". اليوم هو 26 ديسمبر، والرصيد مازال صفر!</div></div>
+<button type="button" class="btn" onclick="go(5)"><span>الانتقال للنطق بالحكم النهائي</span><span>←</span></button>
+</div>
+
+<div id="s5" class="stage">
+<div class="header"><div class="title">الحكم النهائي</div><div>🔨</div></div>
+<div class="box" style="background:#fff;border:2px solid var(--burgundy);"><div style="font-size:1.2rem;font-weight:900;color:var(--burgundy);margin-bottom:10px;">حكمت المحكمة حضورياً!</div><p style="font-size:0.95rem;line-height:1.7;">ثبتت التهمة على المتهم <strong>علي</strong>، وبناءً عليه يُلزم بإرجاع مبلغ <strong>60 دينار</strong> فوراً مع ابتسامة عريضة لبنتو ❤️.</p></div>
+<div id="vbtns">
+<button type="button" class="btn" style="background:#28a745;justify-content:center;" onclick="win()">✅ موافق ونخلّص الـ 60 دينار توا (براءة)</button>
+<button type="button" id="esc" class="btn2" onmouseover="run()" onclick="run()">❌ نعمل روحي ما شفتش الميساج</button>
+</div>
+<div id="done" class="ok"><h3 style="margin-bottom:8px;">🎉 تم غلق الملف بالبراءة! 🎉</h3><p style="font-size:0.95rem;">يعطيك الصحة يا أحلى بابا في الدنيا! ننتظر تسليم الـ <strong>60 دينار</strong> كاش لتنفيذ الحكم رسمياً. 😘</p></div>
+</div>
+
+</div>
+<script>
+function go(n){document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');}
+function rej(){document.getElementById('obj').style.display='block';document.getElementById('objm').style.display='block';}
+function tog(i){var e=document.getElementById(i);e.style.display=e.style.display==='block'?'none':'block';}
+function run(){var b=document.getElementById('esc');b.style.transform='translate('+(Math.random()*160-80)+'px,'+(Math.random()*100-50)+'px)';}
+function win(){document.getElementById('vbtns').style.display='none';document.getElementById('done').style.display='block';}
+</script>
+</body>
+</html>
