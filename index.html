@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚖️ محكمة العدل المالية العليا - استدعاء رسمي</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #f4f1ea;
+            --card-bg: #faf8f5;
+            --primary-burgundy: #7a2033;
+            --primary-hover: #5e1726;
+            --text-dark: #2c2825;
+            --text-muted: #6e685f;
+            --border-color: #dcd6c8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-paper);
+            background-image: radial-gradient(#d5cfc2 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            max-width: 440px;
+            width: 100%;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .court-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .court-title {
+            font-weight: 900;
+            color: var(--primary-burgundy);
+            font-size: 1rem;
+        }
+
+        .court-sub {
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .scale-icon {
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid var(--primary-burgundy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .stamp-secret {
+            display: inline-block;
+            border: 2px solid var(--primary-burgundy);
+            color: var(--primary-burgundy);
+            padding: 3px 14px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            transform: rotate(-4deg);
+            margin-bottom: 15px;
+            border-radius: 4px;
+            background: rgba(122, 32, 51, 0.05);
+        }
+
+        .stamp-rejected {
+            display: none;
+            border: 2.5px solid #c0392b;
+            color: #c0392b;
+            padding: 6px 16px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            transform: rotate(-3deg);
+            margin: 15px auto;
+            border-radius: 6px;
+            width: fit-content;
+            animation: stampSlam 0.3s ease-out;
+        }
+
+        @keyframes stampSlam {
+            0% { transform: scale(2) rotate(-10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+        }
+
+        .envelope-box {
+            background: #ede6d6;
+            border: 1.5px solid #d4cbb8;
+            border-radius: 12px;
+            padding: 25px 15px;
+            margin: 15px 0;
+        }
+
+        .envelope-to {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .envelope-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-burgundy);
+            margin-top: 4px;
+        }
+
+        .quote-bubble {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin: 15px auto;
+            display: inline-block;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        .btn-primary {
+            background: var(--primary-burgundy);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 20px;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dark);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 18px;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #eee9de;
+        }
+
+        .charge-box {
+            background: #f2ede2;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 18px 0;
+        }
+
+        .charge-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .charge-text {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+
+        .judge-avatar {
+            background: #8c2d19;
+            color: #ffd700;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 3px solid #d4af37;
+        }
+
+        .judge-emoji {
+            font-size: 3rem;
+        }
+
+        .judge-name {
+            background: #d4af37;
+            color: #2c2825;
+            font-weight: 900;
+            font-size: 0.85rem;
+            padding: 2px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .question-card {
+            background: #fff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .file-card {
+            background: #e9dec8;
+            border: 1px solid #cbbba0;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+            text-align: right;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .file-tag {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .file-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 5px 0;
+        }
+
+        .file-detail {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #b5a488;
+            font-size: 0.9rem;
+            color: #3d3730;
+        }
+
+        .stage {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .stage.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+
+        #escapeBtn {
+            position: relative;
+            transition: all 0.15s ease;
+        }
+
+        .success-box {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- STAGE 1 -->
+    <div id="stage1" class="stage active">
+        <div class="stamp-secret">سري جداً - يُسلّم باليد</div>
+        <div class="envelope-box">
+            <div class="envelope-to">خاص جداً.. استدعاء قضائي</div>
+            <div class="envelope-name">إلى: المتهم علي 👨‍⚖️</div>
+        </div>
+        <div class="quote-bubble">
+            ⚖️ العدالة عمياء.. بس بنتك شايفة وحاسبة كل مليم!
+        </div>
+        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+            فمّا شكون يستنى في فلوسو، وفمّا ملف مفتوح باسمك. حلّ الظرف وشوف شنوّة محضّرتلك العدالة المالية.
+        </p>
+        <button type="button" class="btn-primary" onclick="goToStage(2)">
+            <span>افتح الاستدعاء</span>
+            <span>←</span>
+        </button>
+        <div class="footer-note">⏱️ دقيقتين محامي فقط، وحكم ما يترّدش</div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div id="stage2" class="stage">
+        <div class="court-header">
+            <div>
+                <div class="court-title">محكمة العدل المالية العليا</div>
+                <div class="court-sub">SUPREME FINANCIAL COURT</div>
+            </div>
+            <div class="scale-icon">⚖️</div>
+        </div>
+
+        <div style="text-align: right; margin-bottom: 10px;">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">المتهم:</span>
+            <h2 style="font-size: 1.6rem; color: var(--primary-burgundy);">علي</h2>
+        </div> 
